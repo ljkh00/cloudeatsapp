@@ -7,7 +7,8 @@ const pool = mysql.createPool({
   database:         process.env.DB_NAME     || 'cloudeats_db',
   waitForConnections: true,
   connectionLimit:    10,    // Max 10 simultaneous DB operations
-  queueLimit:         0     // Queue unlimited requests (0 = no limit)
+  queueLimit:         0,    // Queue unlimited requests (0 = no limit)
+  allowPublicKeyRetrieval: true  // Needed by mysql2 3.26+ to log in to MySQL 8.4 (lab network only)
 });
 
 // Test the pool at startup — logs an error if MySQL is unreachable

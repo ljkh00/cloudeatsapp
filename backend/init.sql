@@ -1,3 +1,6 @@
+-- Read this file as UTF-8 so characters like the em-dash (—) are stored correctly
+SET NAMES utf8mb4;
+
 -- Use the database created by Docker Compose environment variables
 USE cloudeats_db;
 

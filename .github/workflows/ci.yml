@@ -55,6 +55,6 @@ jobs:
           cd ~/cloudeats-app
           git pull --ff-only origin main
           docker compose up -d --build --no-deps user-service menu-service order-service api-gateway
-          curl -fsS --retry 10 --retry-delay 3 --retry-connrefused http://localhost:8000/health
+          curl -fsS --retry 10 --retry-delay 3 --retry-all-errors http://localhost:8000/health
           curl -fsS http://localhost:8000/api/menu > /dev/null
           docker compose ps
