@@ -18,7 +18,8 @@ const db = mysql.createPool({
   database: process.env.DB_NAME     || 'cloudeats_db',
   waitForConnections: true,
   connectionLimit:    10,
-  queueLimit:         0
+  queueLimit:         0,
+  allowPublicKeyRetrieval: true  // Needed by mysql2 3.26+ to log in to MySQL 8.4 (lab network only)
 });
 
 // ── GET /api/menu  (moved from backend/server.js, Lab 3.1)
